@@ -1,0 +1,3 @@
+<resources>
+    <string name="a11y_description">Lets Rewrite AI read the text in the box you are typing in, only when you tap the floating Rewrite AI button, and put the improved text back when you tap Replace. It never reads password fields and never sends anything for you.</string>
+</resources>
