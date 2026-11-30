@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'app.rewriteai'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'app.rewriteai.javatest'
+        minSdk 26
+        targetSdk 34
+        versionCode 7
+        versionName '0.7-java-test'
+        // Backend URL and optional app gate token are injected at build time, never a Gemini key.
+        buildConfigField 'String', 'DEFAULT_BACKEND', "\"${project.findProperty('backendUrl') ?: ''}\""
+        buildConfigField 'String', 'APP_TOKEN', "\"${project.findProperty('appToken') ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            // Local test-signing keystore. Generate your own and pass -PstorePass=... at build time.
+            storeFile file(System.getProperty('user.home') + '/rewriteai-java-release.jks')
+            storePassword (project.findProperty('storePass') ?: 'CHANGE_ME')
+            keyAlias 'rewriteai'
+            keyPassword (project.findProperty('storePass') ?: 'CHANGE_ME')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+}
