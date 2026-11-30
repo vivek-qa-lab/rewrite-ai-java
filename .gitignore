@@ -1,0 +1,11 @@
+*.jks
+*.keystore
+*.apk
+build/
+.gradle/
+local.properties
+.env
+.env.*
+.idea/
+node_modules/
+.vercel/
